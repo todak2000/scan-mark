@@ -1,0 +1,11 @@
+fastapi==0.168.5
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+firebase-admin==7.8.0
+python-barcode==0.16.1
+Pillow==13.0.0
+python-multipart==0.0.37
+pytest==9.2.0
+pytest-asyncio==1.5.0
+httpx==0.28.1
