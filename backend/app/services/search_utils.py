@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
-from google.cloud.firestore_v1.aggregation import AggregationQuery
-
 from app.schemas.common import PaginatedResponse
 
 if TYPE_CHECKING:
@@ -47,9 +45,7 @@ def paginate_query(
     ``base_query`` must already have all where-clauses applied but NO
     ``order_by`` / ``offset`` / ``limit``.
     """
-    agg = AggregationQuery(base_query)
-    agg.count(alias="total")
-    count_result = agg.get()
+    count_result = base_query.count(alias="total").get()
     total: int = count_result[0][0].value
 
     skip = (page - 1) * page_size
