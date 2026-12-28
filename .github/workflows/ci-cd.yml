@@ -85,6 +85,14 @@ jobs:
       - name: Deploy backend to Cloud Run
         run: |
           IMAGE=${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_AR_REPO }}/scanmark-backend:${{ github.sha }}
+          cat << 'EOF' > /tmp/backend-env.yaml
+          FIREBASE_PROJECT_ID: "${{ secrets.FIREBASE_PROJECT_ID }}"
+          FIRESTORE_DATABASE: "${{ secrets.FIRESTORE_DATABASE }}"
+          CORS_ORIGINS: "${{ secrets.CORS_ORIGINS }}"
+          ADMIN_EMAILS: "${{ secrets.ADMIN_EMAILS }}"
+          ADMIN_PASSWORD: "${{ secrets.ADMIN_PASSWORD }}"
+          ADMIN_SCAN_OVERRIDE_ENABLED: "false"
+          EOF
           gcloud run deploy scanmark-backend \
             --image $IMAGE \
             --region ${{ secrets.GCP_REGION }} \
@@ -95,12 +103,7 @@ jobs:
             --memory 512Mi \
             --min-instances 0 \
             --max-instances 3 \
-            --set-env-vars "FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}" \
-            --set-env-vars "FIRESTORE_DATABASE=${{ secrets.FIRESTORE_DATABASE }}" \
-            --set-env-vars "CORS_ORIGINS=${{ secrets.CORS_ORIGINS }}" \
-            --set-env-vars "ADMIN_EMAILS=${{ secrets.ADMIN_EMAILS }}" \
-            --set-env-vars "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}" \
-            --set-env-vars "ADMIN_SCAN_OVERRIDE_ENABLED=false"
+            --env-vars-file /tmp/backend-env.yaml
 
   # ──────────────────────────────────────────
   # FRONTEND
