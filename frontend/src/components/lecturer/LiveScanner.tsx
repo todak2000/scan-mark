@@ -444,9 +444,8 @@ export function LiveScanner() {
   if (mode === "camera") {
     return (
       <>
-        {/* Mobile: fullscreen camera layout */}
-        <div className="flex flex-col md:hidden" style={{ height: "calc(100dvh - 64px)" }}>
-          {/* Compact top bar: selectors + mode toggle */}
+        {/* Mobile: camera layout with Benchmark Mode below */}
+        <div className="flex flex-col space-y-3 md:hidden">
           {/* Compact top bar: 2 clean rows so labels never truncate */}
           <div className="space-y-2 border-b border-slate-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900">
             <div className="grid grid-cols-2 gap-2">
@@ -458,8 +457,8 @@ export function LiveScanner() {
             </div>
           </div>
 
-          {/* Camera fills remaining space */}
-          <div className="relative flex flex-1 flex-col items-center justify-center bg-black">
+          {/* Camera viewport with positioning guide overlay */}
+          <div className="relative flex min-h-[360px] flex-1 flex-col items-center justify-center overflow-hidden rounded-lg bg-black">
             {camera.error && (
               <div className="absolute inset-x-3 top-3 z-10">
                 <ErrorBanner message={camera.error} />
@@ -476,6 +475,21 @@ export function LiveScanner() {
               muted
               playsInline
             />
+
+            {/* Dotted scan positioning rectangle */}
+            {(camera.isScanning || camera.error || banner) && (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+                <div
+                  className={`h-32 w-full max-w-xs rounded-lg border-4 border-dotted transition-colors duration-200 ${
+                    camera.error || banner?.variant === "error"
+                      ? "border-red-500"
+                      : banner?.variant === "success"
+                        ? "border-emerald-400"
+                        : "border-amber-400"
+                  }`}
+                />
+              </div>
+            )}
 
             {/* Floating headcount pill */}
             <div className="absolute bottom-20 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">
@@ -506,6 +520,18 @@ export function LiveScanner() {
             </div>
           </div>
 
+          {/* Mobile Benchmark Mode Panel */}
+          <BenchmarkPanel
+            enabled={benchmark.enabled}
+            onToggleEnabled={benchmark.setEnabled}
+            conditions={benchmark.conditions}
+            onChangeConditions={benchmark.setConditions}
+            trialCount={benchmark.trials.length}
+            onLogFailedDecode={benchmark.logFailedDecode}
+            onExportCsv={benchmark.exportCsv}
+            onResetTrials={benchmark.resetTrials}
+          />
+
           {/* Mobile toast banner: fixed at top */}
           {banner && (
             <div className="fixed inset-x-3 top-3 z-50">
@@ -535,17 +561,32 @@ export function LiveScanner() {
           <div className="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-slate-700 dark:bg-slate-900/50">
             <div className="mx-auto max-w-lg space-y-4">
               {camera.error && <ErrorBanner message={camera.error} />}
-              <video
-                ref={(el) => {
-                  if (el && el.offsetParent !== null) {
-                    camera.videoRef.current = el;
-                  }
-                }}
-                className="aspect-video w-full rounded-md bg-black object-cover"
-                autoPlay
-                muted
-                playsInline
-              />
+              <div className="relative">
+                <video
+                  ref={(el) => {
+                    if (el && el.offsetParent !== null) {
+                      camera.videoRef.current = el;
+                    }
+                  }}
+                  className="aspect-video w-full rounded-md bg-black object-cover"
+                  autoPlay
+                  muted
+                  playsInline
+                />
+                {(camera.isScanning || camera.error || banner) && (
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+                    <div
+                      className={`h-28 w-72 rounded-lg border-4 border-dotted transition-colors duration-200 ${
+                        camera.error || banner?.variant === "error"
+                          ? "border-red-500"
+                          : banner?.variant === "success"
+                            ? "border-emerald-400"
+                            : "border-amber-400"
+                      }`}
+                    />
+                  </div>
+                )}
+              </div>
               <div className="flex justify-center gap-3">
                 {!camera.isScanning ? (
                   <Button
