@@ -1,0 +1,14 @@
+trial_id,device_type,lighting,distance_cm,angle_deg,medium,quality,decode_success,t_scan_start,t_decode_done,t_req_sent,t_resp_recv,decode_time_ms,apt_ms,tct_ms,http_status
+1,webcam,bright_daylight,10,0,smartphone_screen,clear,true,2026-12-28T04:02:53.873Z,2026-12-28T04:03:08.969Z,2026-12-28T04:03:08.970Z,2026-12-28T04:03:10.673Z,15096,1703,16800,201
+2,webcam,bright_daylight,10,0,smartphone_screen,clear,true,2026-12-28T04:03:09.494Z,2026-12-28T04:03:29.585Z,2026-12-28T04:03:29.586Z,2026-12-28T04:03:30.867Z,20091,1281,21373,409
+3,webcam,bright_daylight,10,0,smartphone_screen,clear,true,2026-12-28T04:03:29.585Z,2026-12-28T04:03:37.715Z,2026-12-28T04:03:37.716Z,2026-12-28T04:03:38.498Z,8130,782,8913,404
+4,webcam,bright_daylight,10,0,smartphone_screen,clear,true,2026-12-28T04:03:37.715Z,2026-12-28T04:03:43.133Z,2026-12-28T04:03:43.134Z,2026-12-28T04:03:44.243Z,5418,1109,6528,409
+5,webcam,bright_daylight,10,0,smartphone_screen,clear,true,2026-12-28T04:03:43.648Z,2026-12-28T04:03:49.587Z,2026-12-28T04:03:49.587Z,2026-12-28T04:03:50.695Z,5939,1108,7047,409
+6,webcam,bright_daylight,10,0,smartphone_screen,clear,true,2026-12-28T04:03:50.644Z,2026-12-28T04:03:51.156Z,2026-12-28T04:03:51.156Z,2026-12-28T04:03:52.776Z,512,1620,2132,409
+7,webcam,bright_daylight,10,15,smartphone_screen,clear,true,2026-12-28T04:03:51.687Z,2026-12-28T04:05:04.935Z,2026-12-28T04:05:04.935Z,2026-12-28T04:05:06.570Z,73248,1635,74883,409
+8,webcam,bright_daylight,10,15,smartphone_screen,clear,true,2026-12-28T04:05:04.935Z,2026-12-28T04:05:19.585Z,2026-12-28T04:05:19.586Z,2026-12-28T04:05:20.456Z,14650,870,15521,404
+9,webcam,bright_daylight,20,45,smartphone_screen,clear,false,2026-12-28T04:09:22.980Z,,,,,,,
+10,webcam,bright_daylight,30,0,smartphone_screen,clear,false,2026-12-28T04:09:49.679Z,,,,,,,
+11,webcam,bright_daylight,30,0,smartphone_screen,clear,true,2026-12-28T04:08:37.744Z,2026-12-28T04:09:54.940Z,2026-12-28T04:09:54.941Z,2026-12-28T04:09:56.678Z,77196,1737,78934,404
+12,webcam,bright_daylight,30,0,smartphone_screen,clear,false,2026-12-28T04:10:30.023Z,,,,,,,
+13,webcam,bright_daylight,30,0,smartphone_screen,clear,true,2026-12-28T04:10:22.059Z,2026-12-28T04:10:38.641Z,2026-12-28T04:10:38.642Z,2026-12-28T04:10:40.952Z,16582,2310,18893,409
