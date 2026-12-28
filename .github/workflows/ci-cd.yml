@@ -90,6 +90,7 @@ jobs:
             --region ${{ secrets.GCP_REGION }} \
             --platform managed \
             --allow-unauthenticated \
+            --service-account ${{ secrets.GCP_SERVICE_ACCOUNT }} \
             --port 8000 \
             --memory 512Mi \
             --min-instances 0 \
@@ -99,8 +100,7 @@ jobs:
             --set-env-vars "CORS_ORIGINS=${{ secrets.CORS_ORIGINS }}" \
             --set-env-vars "ADMIN_EMAILS=${{ secrets.ADMIN_EMAILS }}" \
             --set-env-vars "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}" \
-            --set-env-vars "ADMIN_SCAN_OVERRIDE_ENABLED=false" \
-            --set-secrets "GOOGLE_APPLICATION_CREDENTIALS=scanmark-sa-key:latest"
+            --set-env-vars "ADMIN_SCAN_OVERRIDE_ENABLED=false"
 
   # ──────────────────────────────────────────
   # FRONTEND
