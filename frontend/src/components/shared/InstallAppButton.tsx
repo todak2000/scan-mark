@@ -18,7 +18,8 @@ export function InstallAppButton() {
   useEffect(() => {
     setIsApple(/Mac|iPhone|iPad|iPod/i.test(window.navigator.userAgent));
     const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
+      (typeof window.matchMedia === "function" &&
+        window.matchMedia("(display-mode: standalone)").matches) ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone ===
         true;
     if (standalone) {
