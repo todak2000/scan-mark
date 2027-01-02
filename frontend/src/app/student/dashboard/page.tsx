@@ -48,8 +48,13 @@ export default function StudentDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-[-0.96px] text-navy dark:text-foreground">
+        <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Student Dashboard
+        </p>
+        <h1 className="text-2xl font-semibold tracking-[-0.96px] text-navy dark:text-foreground">
+          {studentQuery.data?.full_name?.trim() || user?.full_name?.trim()
+            ? `Welcome, ${(studentQuery.data?.full_name ?? user?.full_name ?? "").trim()}`
+            : "Welcome"}
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           View your enrolled courses, attendance percentage, and scan history.

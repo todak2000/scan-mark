@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { DataTable, type ColumnDef } from "@/components/shared/DataTable";
 import { Skeleton } from "@/components/shared/Skeleton";
 import { queryKeys } from "@/hooks/use-api";
+import { useCurrentUser } from "@/hooks/use-current-user";
 import { api } from "@/lib/api";
 import { formatTimestamp } from "@/lib/utils";
 import type { PaginatedResponse } from "@/types/api";
@@ -12,6 +13,9 @@ import type { Lecturer } from "@/types/lecturer";
 import type { Student } from "@/types/student";
 
 export default function AdminDashboardPage() {
+  const { data: currentUser } = useCurrentUser();
+  const displayName = currentUser?.full_name?.trim();
+
   const studentsQuery = useQuery({
     queryKey: queryKeys.students.list({ page: 1, page_size: 5 }),
     queryFn: () => api.get<PaginatedResponse<Student>>("/api/students?page=1&page_size=5"),
@@ -53,8 +57,11 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-[-0.96px] text-navy dark:text-foreground">
+        <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
           Admin Dashboard
+        </p>
+        <h1 className="text-2xl font-semibold tracking-[-0.96px] text-navy dark:text-foreground">
+          {displayName ? `Welcome, ${displayName}` : "Welcome"}
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           System overview for ScanMark attendance monitoring.

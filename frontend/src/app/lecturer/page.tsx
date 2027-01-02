@@ -8,12 +8,16 @@ import { BookOpen, CalendarClock, BarChart3, ScanBarcode } from "lucide-react";
 import { Skeleton } from "@/components/shared/Skeleton";
 import { Button } from "@/components/ui/button";
 import { queryKeys } from "@/hooks/use-api";
+import { useCurrentUser } from "@/hooks/use-current-user";
 import { api } from "@/lib/api";
 import type { PaginatedResponse } from "@/types/api";
 import type { Course } from "@/types/course";
 import type { AttendanceSession } from "@/types/session";
 
 export default function LecturerDashboardPage() {
+  const { data: currentUser } = useCurrentUser();
+  const displayName = currentUser?.full_name?.trim();
+
   const coursesQuery = useQuery({
     queryKey: queryKeys.courses.list({}),
     queryFn: () => api.get<PaginatedResponse<Course>>("/api/courses?page=1&page_size=100"),
@@ -58,8 +62,11 @@ export default function LecturerDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.96px] text-navy dark:text-foreground">
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Lecturer Dashboard
+          </p>
+          <h1 className="text-2xl font-semibold tracking-[-0.96px] text-navy dark:text-foreground">
+            {displayName ? `Welcome, ${displayName}` : "Welcome"}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Manage attendance sessions, scan student barcodes, and export course reports.
