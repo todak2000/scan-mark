@@ -90,7 +90,7 @@ export function LiveScanner() {
     ],
     queryFn: () =>
       api.get<PaginatedResponse<{ record_id: string; session_id: string; recorded_at: string | null; status: string }>>(
-        `/api/attendance/course/${encodeURIComponent(activeCourseId)}?session_id=${encodeURIComponent(activeSessionId)}&page=1&page_size=1000`,
+        `/api/attendance/course/${encodeURIComponent(activeCourseId)}?session_id=${encodeURIComponent(activeSessionId)}&page=1&page_size=100`,
       ),
     enabled: Boolean(activeCourseId && activeSessionId),
   });

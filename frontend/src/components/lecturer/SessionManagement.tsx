@@ -70,7 +70,7 @@ export function SessionManagement() {
           status: string;
         }>
       >(
-        `/api/attendance/course/${encodeURIComponent(activeCourseId)}?session_id=${encodeURIComponent(viewingSession?.session_id ?? "")}&page=1&page_size=1000`,
+        `/api/attendance/course/${encodeURIComponent(activeCourseId)}?session_id=${encodeURIComponent(viewingSession?.session_id ?? "")}&page=1&page_size=100`,
       ),
     enabled: Boolean(activeCourseId && viewingSession),
   });

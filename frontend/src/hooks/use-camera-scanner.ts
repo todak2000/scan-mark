@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BrowserMultiFormatReader, type IScannerControls } from "@zxing/browser";
-import { BarcodeFormat, DecodeHintType } from "@zxing/library";
+import { BrowserCodeReader, type IScannerControls } from "@zxing/browser";
+import { BarcodeFormat, Code128Reader, DecodeHintType } from "@zxing/library";
 
 export interface CameraScanTiming {
   t_scan_start: string;
@@ -48,7 +48,7 @@ export function useCameraScanner({
     try {
       const hints = new Map<DecodeHintType, unknown>();
       hints.set(DecodeHintType.POSSIBLE_FORMATS, [BarcodeFormat.CODE_128]);
-      const reader = new BrowserMultiFormatReader(hints);
+      const reader = new BrowserCodeReader(new Code128Reader(), hints);
 
       let stream: MediaStream;
       try {
