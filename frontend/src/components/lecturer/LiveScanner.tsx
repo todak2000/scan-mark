@@ -442,6 +442,74 @@ export function LiveScanner() {
   /* ------------------------------------------------------------------ */
 
   if (mode === "camera") {
+    const getOverlayFeedback = (): {
+      tone: "green" | "yellow" | "red";
+      text: string;
+    } => {
+      if (camera.error) {
+        return { tone: "red", text: camera.error };
+      }
+      if (banner?.variant === "success") {
+        return { tone: "green", text: `Captured! ${banner.message}` };
+      }
+      if (banner?.variant === "duplicate") {
+        return { tone: "yellow", text: "Already captured for this session" };
+      }
+      if (banner?.variant === "error" || banner?.variant === "offline") {
+        return { tone: "red", text: `${banner.title}: ${banner.message}` };
+      }
+      if (camera.guidance.state === "captured" || camera.guidance.state === "good") {
+        return { tone: "green", text: camera.guidance.message };
+      }
+      if (camera.guidance.state === "poor") {
+        return { tone: "red", text: camera.guidance.message };
+      }
+      return { tone: "yellow", text: camera.guidance.message };
+    };
+
+    const renderCameraOverlay = () => {
+      if (!camera.isScanning && !camera.error && !banner) return null;
+      const feedback = getOverlayFeedback();
+      const borderClass =
+        feedback.tone === "green"
+          ? "border-emerald-400"
+          : feedback.tone === "red"
+            ? "border-red-500"
+            : "border-amber-400";
+      const pillClass =
+        feedback.tone === "green"
+          ? "bg-emerald-950/85 text-emerald-100 border-emerald-400/50"
+          : feedback.tone === "red"
+            ? "bg-red-950/85 text-red-100 border-red-400/50"
+            : "bg-amber-950/85 text-amber-100 border-amber-400/50";
+      const lineClass =
+        feedback.tone === "green"
+          ? "bg-emerald-400/80"
+          : feedback.tone === "red"
+            ? "bg-red-500/70"
+            : "bg-amber-400/75";
+
+      return (
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 p-4">
+          {/* 1D Code 128 barcode-shaped scan frame (3:1 wide rectangle) */}
+          <div
+            className={`relative aspect-[3/1] w-[78%] max-w-[340px] rounded-lg border-4 border-dotted transition-colors duration-200 ${borderClass}`}
+          >
+            {/* Center horizontal scan line */}
+            <div
+              className={`absolute inset-x-3 top-1/2 h-0.5 -translate-y-1/2 transition-colors duration-200 ${lineClass}`}
+            />
+          </div>
+          {/* Live status feedback pill */}
+          <div
+            className={`max-w-[90%] rounded-full border px-3 py-1 text-center text-xs font-medium shadow-md backdrop-blur-sm transition-colors duration-200 ${pillClass}`}
+          >
+            {feedback.text}
+          </div>
+        </div>
+      );
+    };
+
     return (
       <>
         {/* Mobile: camera layout with Benchmark Mode below */}
@@ -458,7 +526,7 @@ export function LiveScanner() {
           </div>
 
           {/* Camera viewport with positioning guide overlay */}
-          <div className="relative flex min-h-[360px] flex-1 flex-col items-center justify-center overflow-hidden rounded-lg bg-black">
+          <div className="relative flex min-h-[380px] flex-1 flex-col items-center justify-center overflow-hidden rounded-lg bg-black">
             {camera.error && (
               <div className="absolute inset-x-3 top-3 z-10">
                 <ErrorBanner message={camera.error} />
@@ -476,20 +544,7 @@ export function LiveScanner() {
               playsInline
             />
 
-            {/* Dotted scan positioning rectangle */}
-            {(camera.isScanning || camera.error || banner) && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-                <div
-                  className={`h-32 w-full max-w-xs rounded-lg border-4 border-dotted transition-colors duration-200 ${
-                    camera.error || banner?.variant === "error"
-                      ? "border-red-500"
-                      : banner?.variant === "success"
-                        ? "border-emerald-400"
-                        : "border-amber-400"
-                  }`}
-                />
-              </div>
-            )}
+            {renderCameraOverlay()}
 
             {/* Floating headcount pill */}
             <div className="absolute bottom-20 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">
@@ -561,31 +616,19 @@ export function LiveScanner() {
           <div className="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-slate-700 dark:bg-slate-900/50">
             <div className="mx-auto max-w-lg space-y-4">
               {camera.error && <ErrorBanner message={camera.error} />}
-              <div className="relative">
+              <div className="relative overflow-hidden rounded-md bg-black">
                 <video
                   ref={(el) => {
                     if (el && el.offsetParent !== null) {
                       camera.videoRef.current = el;
                     }
                   }}
-                  className="aspect-video w-full rounded-md bg-black object-cover"
+                  className="aspect-video w-full object-cover"
                   autoPlay
                   muted
                   playsInline
                 />
-                {(camera.isScanning || camera.error || banner) && (
-                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-                    <div
-                      className={`h-28 w-72 rounded-lg border-4 border-dotted transition-colors duration-200 ${
-                        camera.error || banner?.variant === "error"
-                          ? "border-red-500"
-                          : banner?.variant === "success"
-                            ? "border-emerald-400"
-                            : "border-amber-400"
-                      }`}
-                    />
-                  </div>
-                )}
+                {renderCameraOverlay()}
               </div>
               <div className="flex justify-center gap-3">
                 {!camera.isScanning ? (
